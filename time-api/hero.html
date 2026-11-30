@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timezone API</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cal+Sans&family=Geist+Mono:ital,wght@0,100..900;1,100..900&family=Stack+Sans+Text:wght@200..700&display=swap');
+    
+    :root {
+      --main: #d7263d;
+      --selection: #ad1f329f;
+      --accent: #ad1f323e;
+
+      --purple: #7A28CB;
+      --blue: #77B6EA;
+
+      --text: #CDCDCD;
+      --white: #9A9A9A;
+      --grey: #767676;
+      --grey2: #444444;
+
+      --hover: #a1a5a11f;
+
+      --background: #000000;
+      --black: #0B0B0B;
+      --darkGrey: #151515;
+      --darkGrey2: #1D1D1D;
+    }
+
+    * { font-family: 'Stack Sans Text'; }
+    ::selection { background-color: var(--selection); }
+
+    body { 
+      background-color: var(--background); 
+      color: var(--text); 
+      overflow-x: hidden;
+      box-sizing: border-box;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+
+    nav {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-evenly;
+      background-color: var(--background);
+
+      position: sticky;
+      top: 0px;
+      padding: 2vh;
+    }
+
+    nav a { 
+      display: flex; 
+      justify-content: center; 
+      align-items: center;
+      gap: 5px; 
+      cursor: pointer; 
+      text-decoration: none !important;
+      color: var(--text) !important;
+      z-index: 100;
+      
+      width: 25vw; 
+      min-width: max-content; 
+      padding: clamp(10px, 0.5vw, 20px) clamp(15px, 1vw, 35px); 
+      background-color: transparent;
+      border-radius: 10px; 
+    }
+
+    nav a.selected {
+      background-color: var(--accent) !important;
+      color: var(--main) !important;
+    }
+
+    nav a.selected img { filter: none; }
+    nav a:hover { background-color: var(--hover);  }
+    nav img { width: clamp(24px, 3vw, 30px); filter: brightness(200); }
+    a { color: var(--white); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    table { width: 100vw; }
+
+    th { text-align: left; color: var(--main); text-decoration: underline; }
+
+    code {
+      position: relative;
+      margin: 10px 0px;
+      padding: 16px 55px 16px 16px;
+      background-color: var(--dark);
+      font-family: 'Geist Mono', monospace;
+      font-size: 1rem;
+      line-height: 1.5;
+      border-radius: 10px;
+      scrollbar-width: none;
+      word-break: break-all;
+
+      display: block;
+    }
+
+    code::-webkit-scrollbar { display: none; }
+
+    .copy-text {
+      position: absolute;
+      top: 0px;
+      right: 0px;
+      height: 100%;
+      width: 45px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--main);
+      padding: 0;
+      margin: 0;
+      border-radius: 0 10px 10px 0;
+      cursor: pointer; 
+    }
+
+    .copy-text img { width: 1rem; }
+
+    .copy-header img { 
+      width: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.2s ease-in-out;
+      margin-left: 5px;
+      cursor: pointer;
+    }
+
+    main h1:hover .copy-header img { opacity: 100 !important; }
+    main h1:hover { color: var(--main); }
+
+    main h1 {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      transition: color 0.2s ease;
+    }
+
+    /* header or hero */
+
+    header {
+      width: 100%;
+      text-align: left;
+    }
+
+    header p { margin-top: 4px; }
+    header h1, h2 { font-size: clamp(2.2rem, 5vw, 3.5rem) !important; margin: 0; }
+
+
+    .stats {
+      display: flex;
+      justify-content: space-evenly;
+      gap: 30px;
+      padding-top: 50px;
+      padding: 10px;
+    }
+
+    .stat-item {
+      display: flex;
+    }
+
+    .stat-item h3 { margin-bottom: 0; }
+    .stat-item p { margin-top: 0; font-size: 0.88rem; }
+    .stat-item img { padding-right: 15px; }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Time, in your<br><span style="color: var(--main);">own syntax.</span></h1>
+    <p style="font-size: 0.9rem; color: var(--grey) !important;">A lightweight timezone web component that converts dates automatically and lets you format them with your own custom syntax.</p>
+    <img src="content/leaf.svg"> <span style="color: var(--white);">Lightweight</span> • <img src="content/sheild.svg"> <a href="">Open Source</a> 
+
+    <section class="stats">
+        <div class="stat-item">
+            <img  src="content/install.svg" style="width: 40px;">
+            <div><h3 style="color: var(--main);">Easy Install</h3><p><a href="#install">Install</a> the CND in a simple javascript line.</p></div>
+        <div>
+
+        <div class="stat-item">
+            <img src="content/timezone.svg">
+            <div><h3 style="color: var(--purple);">IANA Timezones</h3><p>Convert any timezone into the users local time</p></div>
+        <div>
+
+        <div class="stat-item">
+            <img src="content/clock.svg">
+            <div><h3 style="color: var(--blue);">Versatile</h3><p>TimeKit can work anywhere on <span style="color: var(--blue);">your</span> website.</p></div>
+        <div>
+
+            </div>
+        </div>
+    </section>
+  </header>
+  
+  <main id="docs">
+    <nav>
+      <a class="clear" id="install-header" onclick="swapDocs('install')"><img src="content/install.svg">Instalation</a>
+      <a class="clear" id="syntax-header" onclick="swapDocs('syntax')"><img src="content/syntax.svg">Syntax</a>
+      <a class="clear" id="examples-header" onclick="swapDocs('examples')"><img src="content/examples.svg">Examples</a>
+    </nav>
+
+      <article id="install">
+        <h1>Install Timezone</h1>
+        <p>Timezone API is a small JavaScript web component that lets you display dates, times, timezones, and relative durations directly in your HTML.
+        <br><br>You can <a href="timezone.js" download>download</a> the JavaScript file and host it yourself, or use the public URL below. </p>
+        <code data-to-copy='<script src="https://stashy-tools.vercel.app/api/timezone.js" defer></script>'>
+          &lt;script src="https://stashy-tools.vercel.app/api/timezone.js" defer&gt;&lt;/script&gt;
+        </code>
+        <p>Place that line of code on your page. Once the script has loaded, the &lt;time-zone&gt; element will be available to use.</p>
+        <h1>Dependencies</h1>
+        <p>Timeone API does not require any external libraries or frameworks. It uses JavaScript's built-in date and timezone functionality.</p>
+        <h1>Your First Timezone</h1>
+        <p>After installing the script, you can create a basic timezone element like this:</p>
+        <code data-to-copy='<time-zone time="2026-09-27T15:00:00Z" data-timezone="UTC">%H:%e %i</time-zone>'>
+          &lt;time-zone time="2026-09-27T15:00:00" data-timezone="UTC"&gt;%H:%e %i&lt;/time-zone&gt;
+        </code>
+        <p>The element will automatically replace the formatting tokens with the correct date and time.</p>
+      </article>
+
+
+      <article id="syntax">
+        <h1>Formatting</h1>
+        <table>
+          <tr>
+            <th>Symbol</th>
+            <th>Function / What it does</th>
+          </tr>
+
+          <tr>
+            <td>%d</td>
+            <td>Displays the day of the month with two digits.</td>
+          </tr>
+          <tr>
+            <td>%D</td>
+            <td>Displays the full name of the day of the week.</td>
+          </tr>
+          <tr>
+            <td>%w</td>
+            <td>Displays the ISO week number of the year.</td>
+          </tr>
+          <tr>
+            <td>%W</td>
+            <td>Displays the number of the day of the week, with Monday as 1 and Sunday as 7.</td>
+          </tr>
+          <tr>
+            <td>%j</td>
+            <td>Displays the number of the day within the year.</td>
+          </tr>
+          <tr>
+            <td>%y</td>
+            <td>Displays the last two digits of the year.</td>
+          </tr>
+          <tr>
+            <td>%Y</td>
+            <td>Displays the full four digit year.</td>
+          </tr>
+          <tr>
+            <td>%m</td>
+            <td>Displays the month as a two digit number.</td>
+          </tr>
+          <tr>
+            <td>%M</td>
+            <td>Displays the full name of the month.</td>
+          </tr>
+          <tr>
+            <td>%MM</td>
+            <td>Displays the shortened name of the month.</td>
+          </tr>
+          <tr>
+            <td>%H</td>
+            <td>Displays the hour using the 24 hour clock.</td>
+          </tr>
+          <tr>
+            <td>%h</td>
+            <td>Displays the hour using the 12 hour clock.</td>
+          </tr>
+          <tr>
+            <td>%i</td>
+            <td>Displays whether the time is AM or PM.</td>
+          </tr>
+          <tr>
+            <td>%e</td>
+            <td>Displays the current minute with two digits.</td>
+          </tr>
+          <tr>
+            <td>%s</td>
+            <td>Displays the current second with two digits.</td>
+          </tr>
+          <tr>
+            <td>%I</td>
+            <td>Displays "ago" when the provided date has already passed.</td>
+          </tr>
+        </table>
+
+
+        <h1>Relative</h1>
+        <table>
+          <tr>
+            <th>Symbol</th>
+            <th>Function / What it does</th>
+          </tr>
+
+          <tr>
+            <td>$Y</td>
+            <td>Displays the total number of years between the provided date and the current time.</td>
+          </tr>
+          <tr>
+            <td>$m</td>
+            <td>Displays the total number of months between the provided date and the current time.</td>
+          </tr>
+          <tr>
+            <td>$d</td>
+            <td>Displays the total number of days between the provided date and the current time.</td>
+          </tr>
+          <tr>
+            <td>$H</td>
+            <td>Displays the total number of hours between the provided date and the current time.</td>
+          </tr>
+          <tr>
+            <td>$e</td>
+            <td>Displays the total number of minutes between the provided date and the current time.</td>
+          </tr>
+          <tr>
+            <td>$s</td>
+            <td>Displays the total number of seconds between the provided date and the current time.</td>
+          </tr>
+        </table>
+
+
+        <h1>Special</h1>
+        <table>
+          <tr>
+            <th>Symbol</th>
+            <th>Function / What it does</th>
+          </tr>
+
+          <tr>
+            <td>*</td>
+            <td>Converts a number into its ordinal form, such as 1st, 2nd, 3rd, or 4th.</td>
+          </tr>
+          <tr><td>^</td><td>Automatically changes a word between singular and plural depending on its number.</td></tr>
+          <tr><td>[ ]</td><td>Creates a duration group that splits a relative value into separate years, months, days, hours, minutes, and seconds.</td></tr>
+        </table>
+      </article>
+
+
+      
+      <article id="examples">gday</article>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    let iPage = 'i'
+
+    function swapDocs(page) {
+      document.querySelectorAll('article').forEach(i => { i.style.display = "none"; });
+      document.querySelectorAll('.clear').forEach(i => { i.classList.remove('selected') });
+
+      document.getElementById(page).style.display = "block";
+      document.getElementById(page + '-header').classList.add('selected');
+      iPage = page[0] 
+    }
+
+    function loadItems() {
+      document.querySelectorAll('code').forEach(i => {
+        const span = document.createElement('span');
+        span.className = "copy-text"
+        span.onclick = () => copyText(i.getAttribute(`data-to-copy`))
+        span.innerHTML = '<img src="content/copy.svg"></img>';
+        i.appendChild(span)
+      });
+
+      document.querySelectorAll('h1').forEach(i => {
+        const applyClass = i.innerText.toLowerCase().replace(/ /g, '-');
+        i.id = applyClass;
+
+        const span = document.createElement('span');
+        span.className = "copy-header"
+        span.onclick = () => copyHeader(i.innerText)
+        span.innerHTML = '<img src="content/hashtag.svg"></img>';
+      
+        i.appendChild(span)
+      });
+    }
+
+
+    function copyText(text) { navigator.clipboard.writeText(text); showToast('') }
+
+    function copyHeader(text) {
+      const url = window.location.href;
+      const header = text.toLowerCase().replace(/ /g, '-');
+
+      navigator.clipboard.writeText(url + "?p=" + iPage + "#" + header);
+    }
+
+    const url = new URL(window.location.href);
+    const urlPage = params.get('p');
+
+    if (urlPage === 's') {
+      swapDocs('syntax');
+      url.searchParams.delete('p');
+      window.history.replaceState({}, document.title, url.pathname + url.search);
+      iPage = 's'
+    } else if (urlPage === 'e') {
+      swapDocs('examples'); 
+      url.searchParams.delete('p');
+      window.history.replaceState({}, document.title, window.location.origin + window.location.pathname);
+      iPage = 'e'
+    } else {
+      swapDocs('install'); 
+      url.searchParams.delete('p');
+      window.history.replaceState({}, document.title, window.location.origin + window.location.pathname);
+      iPage = 'i'
+    }
+
+    loadItems();
+    // swapDocs('syntax')
+  </script>
+</body>
+</html>

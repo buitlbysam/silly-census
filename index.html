@@ -1,11 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>stashy.tools</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Silly Census • stashy.tools</title>
+  <meta name="description" content="Silly Census turns the viral form trend into a proper game. Make a census, share the code, roast your friends." />
+  <meta name="author" content="Silly Census" />
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/toasts.css" />
+  <script src="/toasts.js"></script>
+  <script src="/api.js"></script>  
+
+  <meta property="og:title" content="Silly Census" />
+  <meta property="og:description" content="Make a census, share the code, find out who's most likely to." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="/images/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;800&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+
 </head>
 <body>
-    <h1
+  <main>
+    <header class="site-header wrap">
+        <img src="images/logo.png" class="logo-mark" alt="Silly Census" />
+      <button onclick="document.getElementById('id-input').focus(); loadToast('Paste your code in!');" class="btn-pop small">Play now</a>
+    </header>
+
+    <section class="hero wrap">
+      <div>
+        <h1>Who's most likely to...</h1>
+        <p class="hero-copy">
+          Forget boring forms. Silly Census turns anonymous group voting into a game - complete with shared codes and results.
+        </p>
+        <div class="hero-actions">
+          <a href="dashboard" class="btn-pop">Create a Census</a>
+          <a onclick="document.getElementById('id-input').focus(); loadToast('Paste your code in!');" class="text-link">I have a form code</a>
+        </div>
+        <p class="fine-print">Free forever · No account required</p>
+      </div>
+
+      <form id="code-entry-form" onsubmit="event.preventDefault(); enterForm(document.getElementById('id-input').value);" class="surface-card tilt-b code-card">
+        <h2>enter your form code in!</h2>
+        <input autocomplete="off" id="id-input" class="code-input" placeholder="Enter your form code."></input>
+        <button type="submit" class="btn-pop secondary">Submit</button>
+        <p class="fine-print-card">Got a code from a friend? This is where it goes.</p>
+      </form>
+    </section>
+
+    <section class="section wrap">
+      <h2>How it works</h2>
+      <div class="steps-grid">
+        <div class="surface-card step-card tilt-a">
+          <span class="step-num">01</span>
+          <h3>Make your census</h3>
+          <p>Pick your questions or grab our ready-made silly ones.</p>
+        </div>
+        <div class="surface-card step-card tilt-b">
+          <span class="step-num">02</span>
+          <h3>Share the code</h3>
+          <p>Everyone gets one short form code. Drop it in the group chat and wait.</p>
+        </div>
+        <div class="surface-card step-card tilt-a">
+          <span class="step-num">03</span>
+          <h3>Reveal the chaos</h3>
+          <p>Votes land anonymously, then the results page names names.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <h2>Questions that start arguments</h2>
+      <div class="questions">
+        <span id="example1" class="question-chip">Most likely to  survive a zombie apocalypse</span>
+        <span id="example2" class="question-chip">Most likely to be a content creator</span>
+        <span id="example3" class="question-chip">Most likely to get married first</span>
+        <span id="example4" class="question-chip">Most likely to get banned from the group chat</span>
+        <span id="example5" class="question-chip">Most likely to miss plans</span>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="surface-card cta-card">
+        <h1 style="color: var(--forground)">Ready to expose your friends?</h1>
+        <p>One census. One code. Endless fallout. It takes less time than deciding where to eat.</p>
+        <a href="dashboard" class="btn-pop secondary">Create a Census</a>
+      </div>
+    </section>
+
+    <footer class="site-footer">Silly Census - made for group chats everywhere.</footer>
+  </main>
+
+  <div id="alert-holder"></div>
+
+  <script>
+  async function replaceExamples() {
+        const response = await fetch('/suggestions.json');
+        const list = await response.json();
+        const shuffled = list.sort(() => 0.5 - Math.random());
+        
+        document.getElementById('example1').innerText = shuffled.slice(0, 1);
+        document.getElementById('example2').innerText = shuffled.slice(1, 2);
+        document.getElementById('example3').innerText = shuffled.slice(2, 3);
+        document.getElementById('example4').innerText = shuffled.slice(3, 4);
+        document.getElementById('example5').innerText = shuffled.slice(4, 5);
+    }
+
+    replaceExamples();
+  </script>
 </body>
 </html>

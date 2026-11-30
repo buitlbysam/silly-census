@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timezone API</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cal+Sans&family=Geist+Mono:ital,wght@0,100..900;1,100..900&family=Stack+Sans+Text:wght@200..700&display=swap');
+    
+    :root {
+      --main: #d7263d;
+      --selection: #ad1f329f;
+      --accent: #ad1f323e;
+
+      --purple: #7A28CB;
+      --aPurple: #7A28CB9F;
+      --blue: #77B6EA;
+      --aBlue: #77B6EA9F;
+
+      --text: #CDCDCD;
+      --white: #9A9A9A;
+      --grey: #767676;
+      --grey2: #444444;
+
+      --background: #000000;
+      --black: #0B0B0B;
+      --darkGrey: #151515;
+      --darkGrey2: #1D1D1D;
+    }
+
+    * { font-family: 'Stack Sans Text'; }
+    ::selection { background-color: var(--selection); }
+
+    body { 
+      background-color: var(--background); 
+      color: var(--text); 
+      overflow-x: hidden;
+      box-sizing: border-box;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    header {
+      width: 100%;
+      margin: 40px auto 20px;
+      text-align: center;
+    }
+
+    header h2 { font-size: clamp(2.2rem, 5vw, 3.5rem) !important; }
+
+    nav {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-evenly;
+      background-color: var(--background);
+
+      position: sticky;
+      top: 0px;
+      padding: 2vh;
+    }
+
+    nav a { 
+      display: flex; 
+      justify-content: center; 
+      align-items: center;
+      gap: 5px; 
+      cursor: pointer; 
+      
+      width: 25vw; 
+      min-width: max-content; 
+      padding: clamp(10px, 0.5vw, 20px) clamp(15px, 1vw, 35px); 
+      background-color: transparent;
+      border-radius: 10px; 
+    }
+
+    nav a.selected {
+      background-color: var(--selected) !important;
+      color: var(--main);
+    }
+
+    nav a.selected img { filter: none; }
+    nav a:hover { background-color: var(--gray);  }
+    nav img { width: clamp(24px, 3vw, 30px); filter: brightness(200); }
+    a { color: var(--text); }
+    table { width: 100vw; }
+
+    th { text-align: left; color: var(--main); text-decoration: underline; }
+
+    code {
+      position: relative;
+      margin: 10px 0px;
+      padding: 16px 55px 16px 16px;
+      background-color: var(--dark);
+      font-family: 'Geist Mono', monospace;
+      font-size: 1rem;
+      line-height: 1.5;
+      border-radius: 10px;
+      scrollbar-width: none;
+      text-wrap: wrap;
+
+      display: block;
+    }
+
+    
+    .copy-text {
+      position: absolute;
+      top: 0px;
+      right: 0px;
+      height: 100%;
+      width: 45px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--main);
+      padding: 0;
+      margin: 0;
+      border-radius: 0 10px 10px 0;
+      cursor: pointer; 
+    }
+
+    .copy-text img { width: 1rem; }
+
+    .copy-header img { 
+      width: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.2s ease-in-out;
+      margin-left: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+  </header>
+  
+  <div class="hero">
+    <h1>Time, in your<br><span style="color: var(--main);">own syntax.</span></h1>
+    <p style="font-size: 0.9rem; color: var(--grey) !important;">A lightweight timezone web component that converts dates automatically and lets you format them with your own custom syntax.</p>
+    <button><img>Get Started</button>
+    <a href=""><img src="content/sheild.svg"> Open Source Project</a>
+    <img src="content/clock.svg">
+
+    <section class="stats">
+        <div>
+            <img src="content/">
+            <div><h3>Easy Install</h3><p><a href="#install">Install</a> the CND in a simple javascript line.</p></div>
+        <div>
+
+        <div>
+            <img src="content/">
+            <div><h3>Easy Install</h3><p><a href="#install">Install</a> the CND in a simple javascript line.</p></div>
+        <div>
+
+        <div>
+            <img src="content/">
+            <div><h3>Easy Install</h3><p><a href="#install">Install</a> the CND in a simple javascript line.</p></div>
+        <div>
+
+            </div>
+        </div>
+    </section>
+  </div>
+</body>
+</html>

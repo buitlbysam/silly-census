@@ -71,14 +71,14 @@
       cursor: pointer;
       display: inline-block;
       vertical-align: middle;
-      background-image: url('../silly-census/images/not-required.svg');
+      background-image: url('/images/not-required.svg');
       background-size: contain;
       background-repeat: no-repeat;
       background-position: center;
     }
 
     input[type=checkbox]:checked {
-      background-image: url('../silly-census/images/required.svg');
+      background-image: url('/images/required.svg');
     }
 
     .q-block {
@@ -141,7 +141,6 @@
       border-radius: var(--radius-2xl);
       margin-bottom: 1.25rem;
       font-weight: 700;
-      cursor: pointer;
       display: flex;
       align-items: center;
       gap: 0.5rem;
@@ -150,12 +149,12 @@
     .suggestion-text {
       color: var(--deep);
       text-decoration: underline;
-      transition: scale 150ms ease;
+      transition: transform 0.1s ease;
+      cursor: pointer;
     }
 
-    .suggestion-text:hover {
-      scale: 1.01;
-    }
+    .suggestion-text:hover { transform: translateY(-1px); }
+    .reset-suggestion { cursor: pointer; margin-left: auto; }
 
     .modal-overlay {
       position: fixed;
@@ -250,7 +249,8 @@
           </div>
 
           <div id="suggestion-box" class="suggestion-box" style="display: none;">
-            Stuck? Try: <span onclick="useSuggestion()" id="suggestion-text" class="suggestion-text">...</span>
+            Stuck? Try<span onclick="useSuggestion()" id="suggestion-text" class="suggestion-text">...</span>
+            <strong class="reset-suggestion" onclick="pickRandomSuggestion();">↺</strong>
           </div>
 
           <div id="questions-list"></div>

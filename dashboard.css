@@ -7,10 +7,7 @@
     --white: #F5EFED;
 }
 
-* {
-    font-family: 'Cal Sans';
-    /* border: blue 1px solid; */
-}
+* { font-family: 'Cal Sans'; }
 
 label { color: var(--black) }
 
